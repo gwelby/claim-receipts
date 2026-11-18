@@ -46,11 +46,11 @@ for cmd, secret, must_vanish in cases:
 
 print("\n2 — NEGATIVE: ordinary commands and filenames are untouched")
 untouched = [
-    "ls -la /mnt/d/Hermes/register",
+    "ls -la /srv/app/register",
     "grep -q good report.md",
     "python3 -m pytest tests/tokenizer_test.py",
     "cat receipts/paths.py",
-    "find /mnt/d/Aria -maxdepth 2 -name '*.py' -print",
+    "find /srv/app -maxdepth 2 -name '*.py' -print",
     "python3 sk-learn_demo.py",                     # `sk-` at 8 chars ate this; now it must not
     "grep -rn 'session_id' receipts/claims.py",
 ]
@@ -71,7 +71,7 @@ check("different digests", redact.command_digest(a) != redact.command_digest(b))
 check("identical commands share a digest", redact.command_digest(a) == redact.command_digest(a))
 
 print("\n4 — _same_check: identity without leaking the secret")
-cwd = "/home/greg/work/proj"
+cwd = "/home/user/work/proj"
 ev_a = {"cmd": redact.redact_command(a), "cmd_sha256": redact.command_digest(a), "cwd": cwd}
 ev_b = {"cmd": redact.redact_command(b), "cmd_sha256": redact.command_digest(b), "cwd": cwd}
 ev_a2 = {"cmd": redact.redact_command(a), "cmd_sha256": redact.command_digest(a), "cwd": cwd}
@@ -91,8 +91,8 @@ d = tempfile.mkdtemp(prefix="redact-")
 os.environ["RECEIPTS_ROOT"] = d
 S = "sess-redact-1"
 secret = "ghp_ZZZZsecretsecretsecret012345"
-cmd = f"export GITHUB_TOKEN={secret} && ls /mnt/d/Hermes"
-ledger.post_tool_call(tool_name="terminal", args={"command": cmd, "cwd": "/mnt/d/Hermes"},
+cmd = f"export GITHUB_TOKEN={secret} && ls /srv/app"
+ledger.post_tool_call(tool_name="terminal", args={"command": cmd, "cwd": "/srv/app"},
                       session_id=S, task_id="", tool_call_id="c1", duration_ms=5, status="ok")
 raw = pathlib.Path(ledger.session_file(S)).read_text()
 check("secret is absent from the ledger bytes", secret not in raw)

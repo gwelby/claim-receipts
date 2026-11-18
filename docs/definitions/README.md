@@ -1,6 +1,6 @@
 # Definitions — claim-receipts
 *Canonical term definitions for the claim-receipts Hermes plugin*
-*Format follows the family definition set (`/mnt/d/Fundamentals/definitions/`).*
+*Each page: the definition, what it is not, where it lives in the code, and its limits.*
 *Checked against `6dc1938` plus its uncommitted working-tree changes (2026-11-11). Line numbers in "In the code" are for that tree and will drift.*
 
 ---
